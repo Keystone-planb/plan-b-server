@@ -1,4 +1,4 @@
-# 🛡️Plan B — 실시간 여정 복구 AI 에이전트
+# 🛡️Plan B: 실시간 여정 복구 AI 에이전트
 
 **2026 BuildersLeague Project (2026.03 ~ 2026.07)**
 
@@ -64,9 +64,9 @@ AI 분석 특성상 발생하는 대기 시간을 줄이기 위해, 분석 완�
 **Async Analysis Pipeline (전용 ThreadPool 3종 분리)**
 리뷰 수집 + LLM 분석의 병목을 방지하기 위해 Executor를 분리 설계.
 
-* `analysisExecutor` (core 3, max 5, DiscardPolicy) — 병렬 AI 분석
-* `streamingExecutor` (core 2, max 3, AbortPolicy) — SSE 파이프라인
-* `placeAutoAnalysisExecutor` (core 2, max 3, DiscardOldestPolicy) — 백그라운드 자동 분석
+* `analysisExecutor` (core 3, max 5, DiscardPolicy): 병렬 AI 분석
+* `streamingExecutor` (core 2, max 3, AbortPolicy): SSE 파이프라인
+* `placeAutoAnalysisExecutor` (core 2, max 3, DiscardOldestPolicy): 백그라운드 자동 분석
 
 **WebClient ConnectionPool 튜닝 (Reactor Netty)**
 외부 API(OpenAI·Google·Naver) 장기 운영 시 좀비 연결(ECONNRESET -104) 누적 방지.
@@ -174,7 +174,7 @@ ORDER BY date ASC, visit_time ASC NULLS LAST
 * **Solution:** 최초 조회 시 `@Async`로 분석 자동 트리거 → 프론트는 `/analysis-status` 폴링(3초 간격)으로 PENDING → COMPLETE 감지.
 ```java
 if (dbPlace.isEmpty()) {
-    placeAnalysisService.triggerAnalysisAsync(placeId); // @Async — 즉시 반환
+    placeAnalysisService.triggerAnalysisAsync(placeId); // @Async로 즉시 반환
 }
 return toDetailDto(placeId, result, dbPlace); // 첫 조회는 null 허용
 
@@ -243,7 +243,7 @@ case "MARKET" -> "grocery_or_supermarket";  // 마트·슈퍼마켓 정확 타�
 
 
 ```json
-// 응답 형식 (reasoning은 내부 사고용 — DB 저장 안 함)
+// 응답 형식 (reasoning은 내부 사고용이라 DB에 저장하지 않음)
 {
   "reasoning": "리뷰에 '전시', '작품' 키워드 → CULTURE 판단",
   "space": "INDOOR",
